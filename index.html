@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f2">
+    <meta name="description" content="A more mindful way to move. Your personal fitness space from 3rk Health.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <title>3rk Health — Your wellness, in motion</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='13' fill='%231e332b'/%3E%3Cpath d='M9 22h6l3-9 5 16 3-9h5' fill='none' stroke='%23d2f278' stroke-linecap='round' stroke-linejoin='round' stroke-width='3'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="Main sidebar">
+        <button class="brand" data-view="dashboard" aria-label="3rk Health home">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none"><path d="M4 17h6l3-9 5 17 4-11 2 3h4" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          <span class="brand-name">3rk<span>Health</span></span>
+        </button>
+
+        <div class="sidebar-label">YOUR SPACE</div>
+        <nav class="side-nav" aria-label="Main navigation">
+          <button class="nav-link is-active" data-view="dashboard" aria-current="page">
+            <span class="nav-icon" aria-hidden="true">⌂</span>Overview
+          </button>
+          <button class="nav-link" data-view="workouts">
+            <span class="nav-icon" aria-hidden="true">◉</span>Workouts
+            <span class="nav-count">04</span>
+          </button>
+          <button class="nav-link" data-view="progress">
+            <span class="nav-icon" aria-hidden="true">↗</span>My progress
+          </button>
+          <button class="nav-link" data-view="nutrition">
+            <span class="nav-icon" aria-hidden="true">◒</span>Nutrition
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="coach-card">
+            <div class="coach-avatar" aria-hidden="true">M</div>
+            <p class="coach-eyebrow">YOUR COACH</p>
+            <p class="coach-name">Move at your pace.</p>
+            <button class="text-button" data-view="workouts">Explore your plan <span aria-hidden="true">↗</span></button>
+            <span class="coach-spark" aria-hidden="true">✳</span>
+          </div>
+          <div class="sidebar-user">
+            <div class="user-avatar">J</div>
+            <div><strong>Jamie Parker</strong><span>Personal plan</span></div>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>My wellness</span><span class="breadcrumb-slash">/</span><strong id="page-label">Overview</strong></div>
+          <div class="topbar-actions">
+            <span class="today-date" id="today-date"></span>
+            <button class="icon-button notification-button" aria-label="Notifications"><span aria-hidden="true">♧</span><i></i></button>
+            <div class="top-avatar" aria-label="Jamie Parker">J</div>
+          </div>
+        </header>
+
+        <section class="view-panel" id="view-dashboard" aria-labelledby="welcome-title">
+          <div class="welcome-row">
+            <div>
+              <p class="eyebrow"><span class="eyebrow-dot"></span><span id="day-hello">YOUR WAY</span></p>
+              <h1 id="welcome-title">A little progress<br><span>goes a long way.</span></h1>
+              <p class="welcome-copy">Good to see you, Jamie. Let’s make today feel good.</p>
+            </div>
+            <div class="streak-card">
+              <span class="streak-icon" aria-hidden="true">✳</span>
+              <div><strong id="streak-count">3</strong><span>day streak</span></div>
+              <div class="streak-dots" aria-label="Three active days out of seven"><i class="done"></i><i class="done"></i><i class="done"></i><i></i><i></i><i></i><i></i></div>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="hero-copy">
+              <span class="hero-tag"><span></span>YOUR PLAN · WEEK 02</span>
+              <h2>Strong body.<br><em>Clear mind.</em></h2>
+              <p>A 25-minute full body reset, built around you.</p>
+              <button class="button button-light" data-start-workout>Start today’s session <span aria-hidden="true">↗</span></button>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+              <div class="art-orbit orbit-one"></div>
+              <div class="art-orbit orbit-two"></div>
+              <div class="art-sun"></div>
+              <div class="art-person"><span></span></div>
+              <div class="art-ground"></div>
+              <span class="art-label">MOVE<br>WITH INTENTION</span>
+            </div>
+            <span class="hero-index">01 <span>/ 04</span></span>
+          </div>
+
+          <div class="section-heading">
+            <div><p class="eyebrow">YOUR DAILY CHECK-IN</p><h2>A good day starts here.</h2></div>
+            <button class="subtle-link" data-view="progress">View your progress <span aria-hidden="true">→</span></button>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card movement-card">
+              <div class="stat-top"><span class="stat-label">Movement</span><span class="stat-icon movement-icon" aria-hidden="true">↗</span></div>
+              <div class="stat-number"><span id="movement-count">0</span><small>min</small></div>
+              <div class="stat-foot"><span>of 45 min goal</span><span id="movement-percent">0%</span></div>
+              <div class="progress-track"><span id="movement-bar"></span></div>
+            </article>
+            <article class="stat-card water-card">
+              <div class="stat-top"><span class="stat-label">Hydration</span><span class="stat-icon water-icon" aria-hidden="true">⌁</span></div>
+              <div class="stat-number"><span id="water-count">0</span><small>/ 8 glasses</small></div>
+              <div class="water-glasses" id="water-glasses" aria-label="Glasses of water consumed"></div>
+              <button class="water-add" id="add-water"><span aria-hidden="true">+</span> Log a glass</button>
+            </article>
+            <article class="stat-card sleep-card">
+              <div class="stat-top"><span class="stat-label">Sleep</span><span class="stat-icon sleep-icon" aria-hidden="true">☾</span></div>
+              <div class="stat-number">7.5<small>hrs</small></div>
+              <div class="stat-foot"><span>Last night</span><span class="sleep-quality">Restful</span></div>
+              <div class="sleep-note"><span aria-hidden="true">✳</span> You’re building a rhythm.</div>
+            </article>
+          </div>
+
+          <div class="lower-grid">
+            <section class="activity-card">
+              <div class="section-heading compact-heading">
+                <div><p class="eyebrow">KEEP YOUR RHYTHM</p><h2>This week in motion</h2></div>
+                <span class="select-pill">This week <span aria-hidden="true">⌄</span></span>
+              </div>
+              <div class="activity-chart" role="img" aria-label="Weekly movement minutes: Monday 32, Tuesday 45, Wednesday 28, Thursday 54, Friday 36, Saturday 62, Sunday 20">
+                <div class="chart-y-labels"><span>60</span><span>40</span><span>20</span><span>0</span></div>
+                <div class="chart-bars">
+                  <div class="chart-column"><div class="bar-wrap"><i style="--bar-height:52%"></i></div><span>M</span></div>
+                  <div class="chart-column"><div class="bar-wrap"><i style="--bar-height:72%"></i></div><span>T</span></div>
+                  <div class="chart-column"><div class="bar-wrap"><i style="--bar-height:44%"></i></div><span>W</span></div>
+                  <div class="chart-column"><div class="bar-wrap"><i style="--bar-height:86%"></i></div><span>T</span></div>
+                  <div class="chart-column"><div class="bar-wrap"><i style="--bar-height:60%"></i></div><span>F</span></div>
+                  <div class="chart-column"><div class="bar-wrap"><i class="highlight-bar" style="--bar-height:96%"></i></div><span>S</span></div>
+                  <div class="chart-column"><div class="bar-wrap"><i style="--bar-height:34%"></i></div><span>S</span></div>
+                </div>
+              </div>
+              <div class="chart-legend"><span><i></i>Active minutes</span><span class="chart-total"><strong>247</strong> min this week</span></div>
+            </section>
+
+            <section class="next-card">
+              <div class="next-top"><span class="eyebrow">UP NEXT</span><span class="next-day">TODAY · 5:30 PM</span></div>
+              <div class="next-art" aria-hidden="true"><div class="next-figure"></div><span>MOVE<br>BETTER</span></div>
+              <div class="next-details"><div><h3>Full body flow</h3><p>Strength · All levels</p></div><span class="duration">25 min</span></div>
+              <button class="next-play" data-start-workout aria-label="Start full body flow">↗</button>
+            </section>
+          </div>
+
+          <footer class="page-footer"><span>Small steps. Strong foundations.</span><span>© 2026 3rk Health</span></footer>
+        </section>
+
+        <section class="view-panel alternate-view" id="view-workouts" aria-labelledby="workouts-title" hidden>
+          <div class="view-heading"><p class="eyebrow">MOVE WITH INTENTION</p><h1 id="workouts-title">Your weekly plan</h1><p>Progress at your own pace. Every session is a win.</p></div>
+          <div class="plan-banner"><div><span class="hero-tag"><span></span>YOUR PLAN · WEEK 02</span><h2>Consistency looks<br><em>good on you.</em></h2><p>Four sessions, one rest day, and plenty of room to make it yours.</p></div><div class="plan-progress"><span>WEEKLY PROGRESS</span><strong id="week-completed">0 <small>/ 4 sessions</small></strong><div class="progress-track"><span id="week-progress-bar"></span></div></div></div>
+          <div class="section-heading"><div><p class="eyebrow">THE LINE-UP</p><h2>Designed for real life.</h2></div></div>
+          <div class="workout-list">
+            <article class="workout-row"><span class="workout-day">MON</span><span class="workout-thumb thumb-strength" aria-hidden="true">01</span><div class="workout-info"><h3>Full body flow</h3><p>Strength · All levels</p></div><span class="workout-time">25 min</span><button class="row-play" data-start-workout aria-label="Start full body flow">↗</button></article>
+            <article class="workout-row"><span class="workout-day">TUE</span><span class="workout-thumb thumb-walk" aria-hidden="true">02</span><div class="workout-info"><h3>Mindful walk</h3><p>Cardio · Low impact</p></div><span class="workout-time">30 min</span><button class="row-play" data-start-workout aria-label="Start mindful walk">↗</button></article>
+            <article class="workout-row"><span class="workout-day">WED</span><span class="workout-thumb thumb-stretch" aria-hidden="true">03</span><div class="workout-info"><h3>Unwind & stretch</h3><p>Recovery · All levels</p></div><span class="workout-time">15 min</span><button class="row-play" data-start-workout aria-label="Start unwind and stretch">↗</button></article>
+            <article class="workout-row"><span class="workout-day">FRI</span><span class="workout-thumb thumb-core" aria-hidden="true">04</span><div class="workout-info"><h3>Core foundations</h3><p>Strength · All levels</p></div><span class="workout-time">20 min</span><button class="row-play" data-start-workout aria-label="Start core foundations">↗</button></article>
+          </div>
+        </section>
+
+        <section class="view-panel alternate-view" id="view-progress" aria-labelledby="progress-title" hidden>
+          <div class="view-heading"><p class="eyebrow">NOTICE HOW FAR YOU’VE COME</p><h1 id="progress-title">Your progress</h1><p>Showing up is the real achievement. Let’s celebrate it.</p></div>
+          <div class="progress-summary">
+            <article><span class="eyebrow">ACTIVE MINUTES</span><strong id="progress-minutes">0<small> min</small></strong><span class="summary-note">Today’s movement</span></article>
+            <article><span class="eyebrow">WORKOUTS</span><strong id="progress-workouts">0</strong><span class="summary-note">Sessions completed</span></article>
+            <article><span class="eyebrow">YOUR STREAK</span><strong>3<small> days</small></strong><span class="summary-note">Keep the rhythm going</span></article>
+          </div>
+          <section class="activity-card progress-activity"><div class="section-heading compact-heading"><div><p class="eyebrow">A LITTLE, OFTEN</p><h2>Your weekly movement</h2></div><span class="select-pill">Minutes <span aria-hidden="true">⌄</span></span></div><div class="activity-chart" role="img" aria-label="Weekly movement minutes chart"><div class="chart-y-labels"><span>60</span><span>40</span><span>20</span><span>0</span></div><div class="chart-bars"><div class="chart-column"><div class="bar-wrap"><i style="--bar-height:52%"></i></div><span>M</span></div><div class="chart-column"><div class="bar-wrap"><i style="--bar-height:72%"></i></div><span>T</span></div><div class="chart-column"><div class="bar-wrap"><i style="--bar-height:44%"></i></div><span>W</span></div><div class="chart-column"><div class="bar-wrap"><i style="--bar-height:86%"></i></div><span>T</span></div><div class="chart-column"><div class="bar-wrap"><i style="--bar-height:60%"></i></div><span>F</span></div><div class="chart-column"><div class="bar-wrap"><i class="highlight-bar" style="--bar-height:96%"></i></div><span>S</span></div><div class="chart-column"><div class="bar-wrap"><i style="--bar-height:34%"></i></div><span>S</span></div></div></div></section>
+          <div class="reflection-card"><span class="reflection-icon" aria-hidden="true">✳</span><div><strong>Progress isn’t always a number.</strong><p>Better energy, a clearer mind, and making time for yourself count too.</p></div></div>
+        </section>
+
+        <section class="view-panel alternate-view" id="view-nutrition" aria-labelledby="nutrition-title" hidden>
+          <div class="view-heading"><p class="eyebrow">FUEL YOUR EVERYDAY</p><h1 id="nutrition-title">Nourish well.</h1><p>Simple reminders to help you feel your best, one choice at a time.</p></div>
+          <div class="nutrition-grid">
+            <section class="nutrition-water"><span class="eyebrow">YOUR DAILY HYDRATION</span><div class="big-water"><strong id="nutrition-water-count">0</strong><span>of 8 glasses</span></div><p>A little sip, a little reset. Keep a glass close by.</p><div class="nutrition-water-track"><span id="nutrition-water-bar"></span></div><button class="button button-dark" id="nutrition-add-water"><span aria-hidden="true">+</span> Log a glass</button><div class="water-wave" aria-hidden="true"></div></section>
+            <section class="meals-card"><div class="section-heading compact-heading"><div><p class="eyebrow">A GENTLE GUIDE</p><h2>Ideas for today</h2></div></div><article class="meal-row"><span class="meal-mark meal-mark-one">01</span><div><span class="meal-type">MORNING</span><h3>Something with a little crunch</h3><p>Think oats, fruit, and your favourite nuts.</p></div></article><article class="meal-row"><span class="meal-mark meal-mark-two">02</span><div><span class="meal-type">MIDDAY</span><h3>A colourful, feel-good bowl</h3><p>Greens, grains, and a protein you love.</p></div></article><article class="meal-row"><span class="meal-mark meal-mark-three">03</span><div><span class="meal-type">EVENING</span><h3>Keep it easy and satisfying</h3><p>A comforting plate, made your way.</p></div></article><p class="nutrition-disclaimer">A little inspiration, not a prescription. Your needs are unique.</p></section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <dialog class="workout-dialog" id="workout-dialog" aria-labelledby="dialog-title">
+      <form method="dialog"><button class="dialog-close" aria-label="Close workout">×</button></form>
+      <span class="eyebrow">YOUR SESSION · 25 MIN</span>
+      <h2 id="dialog-title">Full body flow</h2>
+      <p class="dialog-intro">Move at a pace that feels good. Take a breather whenever you need one.</p>
+      <ol class="exercise-list"><li><span>01</span><div><strong>Grounding warm-up</strong><small>5 minutes · Ease into movement</small></div><span class="exercise-mark">↗</span></li><li><span>02</span><div><strong>Steady strength</strong><small>12 minutes · Build from where you are</small></div><span class="exercise-mark">↗</span></li><li><span>03</span><div><strong>Cool down & reset</strong><small>8 minutes · Finish feeling good</small></div><span class="exercise-mark">↗</span></li></ol>
+      <button class="button button-dark dialog-complete" id="complete-workout">Complete session <span aria-hidden="true">✓</span></button>
+    </dialog>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>
